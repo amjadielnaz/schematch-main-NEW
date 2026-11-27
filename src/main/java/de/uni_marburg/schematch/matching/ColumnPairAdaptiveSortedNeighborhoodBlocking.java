@@ -40,7 +40,7 @@ public class ColumnPairAdaptiveSortedNeighborhoodBlocking {
 		});
 		for(int i=0;i<ids.size();i++) {
 			int ids1=ids.get(i);
-			int windowSize;
+			int windowSize;	
 			if(cnt[ids1]==0) {
 				windowSize=20;
 			}else if(cnt[ids1]<3) {
