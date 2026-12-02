@@ -42,11 +42,11 @@ public class ColumnPairAdaptiveSortedNeighborhoodBlocking {
 			int ids1=ids.get(i);
 			int windowSize;	
 			if(cnt[ids1]==0) {
-				windowSize=20;
+				windowSize=25;
 			}else if(cnt[ids1]<3) {
-				windowSize=10;
+				windowSize=15;
 			}else {
-				windowSize=5;
+				windowSize=10;
 			}
 			for(int j=i+1;j<Math.min(i+windowSize,ids.size());j++) {
 				int ids2=ids.get(j);
