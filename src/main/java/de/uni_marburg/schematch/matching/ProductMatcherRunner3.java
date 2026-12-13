@@ -18,9 +18,7 @@ public class ProductMatcherRunner3 {
 
     public static void main(String[] args) throws Exception {
 
-        // ==========================================
-        // 1. 파일 설정
-        // ==========================================
+       
 
         String folder = args.length > 1 ? args[1] : "examples/product-data";
 
@@ -30,9 +28,7 @@ public class ProductMatcherRunner3 {
         double threshold = 0.5;
 
 
-        // ==========================================
-        // 2. Product 파일 선택
-        // ==========================================
+ 
 
         List<Path> files;
 
@@ -49,9 +45,6 @@ public class ProductMatcherRunner3 {
         System.out.println("Number of files: " + files.size());
 
 
-        // ==========================================
-        // 3. Column 읽기
-        // ==========================================
 
         ProductDataReader reader = new ProductDataReader();
 
@@ -74,15 +67,10 @@ public class ProductMatcherRunner3 {
         }
 
 
-        // ==========================================
-        // 4. 전체 Column Pair 생성
-        // ==========================================
-
         int n = allColumns.size();
 
         List<ColumnPair> allPairs = new ArrayList<>();
 
-        // 각 Pair에 대응하는 Column 인덱스 저장
         List<Integer> firstIds = new ArrayList<>();
         List<Integer> secondIds = new ArrayList<>();
 
@@ -107,15 +95,9 @@ public class ProductMatcherRunner3 {
         System.out.println("Total columns: " + n);
         System.out.println("Total pairs: " + totalPairs);
 
-
-        // ==========================================
-        // 5. Pseudo Ground Truth 생성
-        // ==========================================
-
         ColumnPairCombinedMatcher matcher =
             new ColumnPairCombinedMatcher();
 
-        // 모든 Pair를 Combined Matcher에 전달
         List<Double> allScores = matcher.matchAll(allPairs);
 
         int groundTruthCount = 0;
@@ -155,9 +137,7 @@ public class ProductMatcherRunner3 {
         System.out.println("Blocker: " + blockerName);
 
 
-        // ==========================================
-        // 7. 후보를 ColumnPair List로 변환
-        // ==========================================
+      
 
         List<ColumnPair> blockedPairs = new ArrayList<>();
 
@@ -175,9 +155,7 @@ public class ProductMatcherRunner3 {
         int candidateCount = blockedPairs.size();
 
 
-        // ==========================================
-        // 8. Blocking 후보 Matching
-        // ==========================================
+      
 
         List<Double> blockedScores =
             matcher.matchAll(blockedPairs);
@@ -213,7 +191,6 @@ public class ProductMatcherRunner3 {
 
             double score = allScores.get(k);
 
-            // Matcher가 정답이라고 판단한 Pair만 검사
             if (score >= threshold) {
 
                 int i = firstIds.get(k);
@@ -253,9 +230,7 @@ public class ProductMatcherRunner3 {
         }
 
 
-        // ==========================================
-        // 10. Reduction Ratio 계산
-        // ==========================================
+        
 
         double reductionRatio = Double.NaN;
 
@@ -266,10 +241,7 @@ public class ProductMatcherRunner3 {
         }
 
 
-        // ==========================================
-        // 11. Pair Completeness 계산
-        // ==========================================
-
+        
         double pairCompleteness = Double.NaN;
 
         if (groundTruthCount > 0) {
@@ -279,9 +251,7 @@ public class ProductMatcherRunner3 {
         }
 
 
-        // ==========================================
-        // 12. Summary
-        // ==========================================
+
 
         System.out.println("\n===== Summary =====");
 

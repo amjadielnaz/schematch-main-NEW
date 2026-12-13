@@ -5,7 +5,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
 import de.uni_marburg.schematch.data.Column;
+import de.uni_marburg.schematch.matchtask.columnpair.ColumnPair;
 import de.uni_marburg.schematch.preprocessing.LabelNormalizer;
 public class ColumnPairAdaptiveSortedNeighborhoodBlocking {
 	public Map<Integer,Set<Integer>>generateCandidates(List<Column>columns,Map<Integer,Set<Integer>>invertedIndexCandidates){
@@ -59,6 +61,31 @@ public class ColumnPairAdaptiveSortedNeighborhoodBlocking {
 				
 				
 			}
+		}
+		ColumnPairJaccardMatcher instanceMatcher=new ColumnPairJaccardMatcher();
+		double instanceThreshold=0.1;
+		for(int i:invertedIndexCandidates.keySet()) {
+			for(int j:invertedIndexCandidates.get(i)) {
+				if(i==j) {
+					continue;
+				}
+				int a=Math.min(i,j);
+				int b=Math.max(i,j);
+				if(candidates.containsKey(a)&&candidates.get(a).contains(b)) {
+					continue;
+				}
+				ColumnPair pair=new ColumnPair(columns.get(a),columns.get(b));
+				double InstanceSim=instanceMatcher.match(pair);
+				if(InstanceSim>=instanceThreshold) {
+					if(!candidates.containsKey(a)) {
+						candidates.put(a,new HashSet<>());
+					}
+					candidates.get(a).add(b);
+				}
+				
+				
+			}
+			
 		}
 		return candidates;
 		

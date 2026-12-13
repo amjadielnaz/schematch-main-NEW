@@ -1,6 +1,7 @@
 package de.uni_marburg.schematch.matching.similarity.instance;
 
 import de.uni_marburg.schematch.data.Table;
+import de.uni_marburg.schematch.data.Column;
 import de.uni_marburg.schematch.matching.TablePairMatcher;
 import de.uni_marburg.schematch.matchtask.tablepair.TablePair;
 import lombok.Data;
@@ -66,6 +67,30 @@ public class DistributionShapeMatcher extends TablePairMatcher {
             }
         }
         return f;
+    }
+    public double match(Column columnA, Column columnB) {
+
+        double[] a = fingerprint(
+            ColumnValues.nonNull(columnA)
+        );
+
+        double[] b = fingerprint(
+            ColumnValues.nonNull(columnB)
+        );
+
+        if (a == null || b == null) {
+            return 0.0;
+        }
+
+        double d = 0.0;
+
+        for (int k = 0; k < a.length; k++) {
+
+            d += Math.abs(a[k] - b[k]);
+
+        }
+
+        return 1.0 - d / a.length;
     }
 
     @Override
